@@ -1,0 +1,15 @@
+cache key: usd-bankA>mxn-bankA|hops=4|owner=tenant:acme
+topology cache paths: 3; amount-band cache built at 250000 paths: 1
+
+amount   exactFeas exactFrontier                     topoFrontier                      topoMatch topoRegret  bandFrontier                      bandMatch bandMissed
+50000    3         L1-onramp-eth>L2-offramp-eth-mxn,L3-bankA-direct L1-onramp-eth>L2-offramp-eth-mxn,L3-bankA-direct true      0          L3-bankA-direct                   false     1
+100000   3         L1-onramp-eth>L2-offramp-eth-mxn,L3-bankA-direct L1-onramp-eth>L2-offramp-eth-mxn,L3-bankA-direct true      0          L3-bankA-direct                   false     1
+250000   1         L3-bankA-direct                   L3-bankA-direct                   true      0          L3-bankA-direct                   true      0
+500000   0                                                                             true      0                                            true      0
+900000   0                                                                             true      0                                            true      0
+
+topology frontier match rate: 100%, coverage 100%, regret total 0
+amount-band frontier match rate: 60%, coverage 60%, regret total 0, missed frontier points 2
+amount-band cache misses the exact fastest feasible route on 2/5 requests
+graph expansions: full enumeration 25, cached repricing 0
+median decision time: full enumeration 0.332ms, cached repricing 0.144ms

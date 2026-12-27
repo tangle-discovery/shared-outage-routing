@@ -1,0 +1,207 @@
+{
+  "version": "payments.v1",
+  "tenantId": "tenant:acme",
+  "entityId": "entity:acme-us",
+  "transferId": "T1",
+  "planId": "P1",
+  "policyVersion": "policy-2026-12-21.1",
+  "asOf": "2026-12-21T14:00:00.000Z",
+  "deadline": "2026-12-21T20:00:00.000Z",
+  "sourceAccountId": "usd-bankA",
+  "destinationId": "mxn-bankA",
+  "promise": {
+    "kind": "fixed_debit",
+    "exactDebit": {
+      "assetId": "USD",
+      "atoms": "100000",
+      "scale": 2
+    },
+    "promisedCredit": {
+      "assetId": "MXN",
+      "atoms": "1820000",
+      "scale": 2
+    },
+    "minDelivery": {
+      "assetId": "MXN",
+      "atoms": "1820000",
+      "scale": 2
+    }
+  },
+  "legs": [
+    {
+      "legId": "L3-bankA-direct",
+      "fromLocation": "US-NY",
+      "toLocation": "MX-CDMX",
+      "rail": "fx-direct",
+      "provider": "bankA",
+      "fromAsset": "USD",
+      "toAsset": "MXN",
+      "debit": {
+        "assetId": "USD",
+        "atoms": "100000",
+        "scale": 2
+      },
+      "debitNumeraire": "100000",
+      "credit": {
+        "assetId": "MXN",
+        "atoms": "1820725",
+        "scale": 2
+      },
+      "quote": {
+        "quoteId": "L3-bankA-direct-q-2026-12-21T14:00:00.000Z",
+        "firm": true,
+        "expiry": "2026-12-21T15:00:00.000Z",
+        "rate": {
+          "num": "1822",
+          "den": "100"
+        },
+        "fromAsset": "USD",
+        "toAsset": "MXN"
+      },
+      "fees": {
+        "provider": {
+          "assetId": "USD",
+          "atoms": "70",
+          "scale": 2
+        },
+        "fx": {
+          "assetId": "USD",
+          "atoms": "-110",
+          "scale": 2
+        },
+        "network": {
+          "assetId": "USD",
+          "atoms": "0",
+          "scale": 2
+        },
+        "funding": {
+          "assetId": "USD",
+          "atoms": "44",
+          "scale": 2
+        },
+        "other": {
+          "assetId": "USD",
+          "atoms": "2",
+          "scale": 2
+        }
+      },
+      "expectedDurationSec": 480,
+      "finality": "minutes",
+      "dependencies": [
+        "bankA-rail",
+        "usd-clearing"
+      ]
+    }
+  ],
+  "benchmarks": {
+    "USD": {
+      "rateToNumeraire": {
+        "num": "100",
+        "den": "100"
+      },
+      "asOf": "2026-12-21T14:00:00.000Z"
+    },
+    "MXN": {
+      "rateToNumeraire": {
+        "num": "100",
+        "den": "1820"
+      },
+      "asOf": "2026-12-21T14:00:00.000Z"
+    },
+    "EUR": {
+      "rateToNumeraire": {
+        "num": "10850",
+        "den": "10000"
+      },
+      "asOf": "2026-12-21T14:00:00.000Z"
+    },
+    "USDC": {
+      "rateToNumeraire": {
+        "num": "100",
+        "den": "100"
+      },
+      "asOf": "2026-12-21T14:00:00.000Z"
+    }
+  },
+  "objective": {
+    "feasible": true,
+    "onTimeProbability": 0.97913376,
+    "expectedFeeNumeraire": "116",
+    "fxSpreadNumeraire": "-110",
+    "p95DurationSec": 540,
+    "expectedContributionNumeraire": "-156",
+    "customerPriceNumeraire": "100000",
+    "recipientProceedsNumeraire": "100040",
+    "processorCostNumeraire": "116",
+    "allInCostNumeraire": "6",
+    "capitalReturnPerDay": "-0.280800"
+  },
+  "bindingRule": "on-time probability floor binds: 97.91% against floor 95.00%",
+  "alternatives": [
+    {
+      "planId": "P1:L3-bankA-direct",
+      "role": "chosen",
+      "reason": "on-time probability floor binds: 97.91% against floor 95.00%",
+      "expectedFeeNumeraire": "116",
+      "onTimeProbability": 0.97913376,
+      "p95DurationSec": 540,
+      "feasible": true,
+      "costDeltaVsChosen": "0",
+      "timeDeltaSecVsChosen": 0,
+      "onTimeDeltaVsChosen": 0
+    },
+    {
+      "planId": "P1:L1-onramp-eth>L2-offramp-eth-mxn",
+      "role": "fastest",
+      "reason": "fastest",
+      "expectedFeeNumeraire": "333",
+      "onTimeProbability": 0.9654874846648416,
+      "p95DurationSec": 410,
+      "feasible": true,
+      "costDeltaVsChosen": "217",
+      "timeDeltaSecVsChosen": -130,
+      "onTimeDeltaVsChosen": -0.013646
+    },
+    {
+      "planId": "P1:L3-bankA-direct",
+      "role": "cheapest",
+      "reason": "cheapest",
+      "expectedFeeNumeraire": "116",
+      "onTimeProbability": 0.97913376,
+      "p95DurationSec": 540,
+      "feasible": true,
+      "costDeltaVsChosen": "0",
+      "timeDeltaSecVsChosen": 0,
+      "onTimeDeltaVsChosen": 0
+    },
+    {
+      "planId": "P1:L3-bankA-direct",
+      "role": "best_contribution",
+      "reason": "best_contribution",
+      "expectedFeeNumeraire": "116",
+      "onTimeProbability": 0.97913376,
+      "p95DurationSec": 540,
+      "feasible": true,
+      "costDeltaVsChosen": "0",
+      "timeDeltaSecVsChosen": 0,
+      "onTimeDeltaVsChosen": 0
+    },
+    {
+      "planId": "P1:L1-onramp-eth>L2-offramp-eth-mxn",
+      "role": "dominated",
+      "reason": "dominated",
+      "expectedFeeNumeraire": "333",
+      "onTimeProbability": 0.9654874846648416,
+      "p95DurationSec": 410,
+      "feasible": true,
+      "costDeltaVsChosen": "217",
+      "timeDeltaSecVsChosen": -130,
+      "onTimeDeltaVsChosen": -0.013646
+    }
+  ],
+  "evidence": {
+    "graphVersion": "e19e2abc6ee2981f5329c9685ca8e6cd",
+    "providerCalls": 5,
+    "notes": []
+  }
+}

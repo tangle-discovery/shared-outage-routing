@@ -1,0 +1,15 @@
+
+== I1: Lost response after acceptance ==
+We sent the payout, the provider accepted it, and then our connection dropped. No settlement arrived inside the window. Later a settlement notification arrives under a new event id.
+  2026-12-21T14:00:02.000Z accepted   ref-L3
+  2026-12-21T14:08:00.000Z timeout    ref-L3
+  2026-12-21T14:09:00.000Z settled    ref-L3
+
+== I2: Proved rejection ==
+We sent the payout. The provider returned a definitive rejection with a provider reference and no debit. No settlement follows.
+  2026-12-21T14:00:02.000Z accepted   ref-L3
+  2026-12-21T14:00:05.000Z rejected   ref-L3
+
+-- decision aid (automation check, human results unknown) --
+  I1 Lost response after acceptance: do_not_retry because a settlement is already recorded; a retry would risk a second payout; changed by the settlement notification
+  I2 Proved rejection: retry_backup because definitive rejection with no settlement: the backup is now safe; changed by the definitive rejection

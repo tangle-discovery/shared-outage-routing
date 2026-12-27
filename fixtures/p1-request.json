@@ -1,0 +1,17 @@
+{
+  "tenantId": "tenant:acme",
+  "entityId": "entity:acme-us",
+  "transferId": "T1",
+  "planId": "P1",
+  "asOf": "2026-12-21T14:00:00.000Z",
+  "deadline": "2026-12-21T20:00:00.000Z",
+  "sourceAccountId": "usd-bankA",
+  "destinationId": "mxn-bankA",
+  "owner": "tenant:acme",
+  "promise": {
+    "kind": "fixed_debit",
+    "exactDebit": { "assetId": "USD", "atoms": "100000", "scale": 2 },
+    "promisedCredit": { "assetId": "MXN", "atoms": "1820000", "scale": 2 },
+    "minDelivery": { "assetId": "MXN", "atoms": "1820000", "scale": 2 }
+  }
+}

@@ -1,0 +1,10 @@
+
+== frontier fixtures/p1-request.json ==
+graph 221282eac48cd089403afda15897c8af algorithm exact providerCalls 5
+  chosen           L3-bankA-direct                        cost=    116 p95=   540s onTime=97.91% contrib=   -156 credit=18207.25 MXN
+  fastest          L1-onramp-eth>L2-offramp-eth-mxn       cost=    333 p95=   410s onTime=96.55% contrib=   -372 credit=18207.07 MXN
+  cheapest         L3-bankA-direct                        cost=    116 p95=   540s onTime=97.91% contrib=   -156 credit=18207.25 MXN
+  best_contribution L3-bankA-direct                        cost=    116 p95=   540s onTime=97.91% contrib=   -156 credit=18207.25 MXN
+  frontier         L1-onramp-eth>L2-offramp-eth-mxn       cost=    333 p95=   410s onTime=96.55% contrib=   -372 credit=18207.07 MXN
+  decisive: on-time probability floor binds: 97.91% against floor 95.00%
+  flips: worsening the chosen route rate by 4 bps flips the choice; removing 67% of chosen-leg capacity flips the choice; moving the chosen-leg cutoff earlier by 125 min flips the choice

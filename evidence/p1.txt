@@ -1,0 +1,30 @@
+P1 walkthrough
+- commit: reserved legs: tenant%3Aacme/entity%3Aacme-us/T1/L3-bankA-direct/a1
+- accepted: L3 accepted at 2026-12-21T14:00:00.000Z
+- timeout: no settlement notification within the window
+- crash_restart: state 4996 bytes restored, lineage 3 entries
+- settle: first payout recorded: true; duplicate blocked: true
+- final_receipt: 1 payout(s), status settled
+- uncertain_acceptance: held: failover allowed while held = false; reconciled once; second payout blocked = true; payouts = 1
+- capacity_race: independent view first=true second=true; shared ledger first=true second=false (insufficient capacity on L3-bankA-direct), capacity now 50000
+
+payouts=1 duplicateBlocked=true
+uncertain: payouts=1 secondPayoutBlocked=true failoverWhileHeld=false
+race: first=true second=false (insufficient capacity on L3-bankA-direct) capacityAfter=50000
+
+-- recipient receipt --
+Promised 18200.00 MXN from 1000.00 USD. Recorded one payout of 18207.25 MXN to MX-CDMX. Reference P1.
+
+-- operator receipt --
+plan P1 policy policy-2026-12-21.1 graph 221282eac48cd089403afda15897c8af
+chosen L3-bankA-direct
+binding rule: on-time probability floor binds: 97.91% against floor 95.00%
+on-time 97.91% p95 540s cost 116 contribution -156
+- commit: reserved legs: tenant%3Aacme/entity%3Aacme-us/T1/L3-bankA-direct/a1
+- accepted: L3 accepted at 2026-12-21T14:00:00.000Z
+- timeout: no settlement notification within the window
+- crash_restart: state 4996 bytes restored, lineage 3 entries
+- settle: first payout recorded: true; duplicate blocked: true
+- final_receipt: 1 payout(s), status settled
+- uncertain_acceptance: held: failover allowed while held = false; reconciled once; second payout blocked = true; payouts = 1
+- capacity_race: independent view first=true second=true; shared ledger first=true second=false (insufficient capacity on L3-bankA-direct), capacity now 50000

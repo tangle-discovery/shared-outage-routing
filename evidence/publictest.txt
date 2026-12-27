@@ -1,0 +1,18 @@
+singles:
+  A      fee=2.0000 onTime=90% p95=1 success=90%
+  B      fee=1.0000 onTime=90% p95=2 success=90%
+  C      fee=5.0000 onTime=90% p95=3 success=90%
+ordered pairs:
+  A->B   fee=2.1000 onTime=90% p95=1 success=90%
+  A->C   fee=2.5000 onTime=99% p95=4 success=99%
+  B->A   fee=1.2000 onTime=90% p95=2 success=90%
+  B->C   fee=1.5000 onTime=99% p95=5 success=99%
+  C->A   fee=5.2000 onTime=99% p95=4 success=99%
+  C->B   fee=5.1000 onTime=99% p95=5 success=99%
+frontier:
+  A      fee=2.0000 onTime=90% p95=1 success=90%
+  B      fee=1.0000 onTime=90% p95=2 success=90%
+  A->C   fee=2.5000 onTime=99% p95=4 success=99%
+  B->C   fee=1.5000 onTime=99% p95=5 success=99%
+
+frontier check: PASS (expected A, B, A->C, B->C; B->C 99% at 1.50)

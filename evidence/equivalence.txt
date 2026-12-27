@@ -1,0 +1,15 @@
+random small graphs: {"cases":400,"feasibleCases":231,"missedEqual":0,"missedResource":1,"missedNone":7,"missedWithAmountResource":0,"missedWithoutAmountResource":7,"expansionsEqual":4949,"expansionsResource":3745,"expansionsNone":2922,"examples":["seed 19 dominance=none: missed L0>L5 cost=342","seed 130 dominance=none: missed L0>L2 cost=697","seed 142 dominance=resource: missed L3>L12>L6 cost=1178","seed 142 dominance=none: missed L3>L12>L6 cost=1178","seed 181 dominance=none: missed L1>L6 cost=168","seed 223 dominance=none: missed L0>L3 cost=901","seed 257 dominance=none: missed L0>L6 cost=669","seed 384 dominance=none: missed L1>L11>L6>L4 cost=1484"]}
+amount-dependence counterexample: {
+  "exactFrontier": [
+    "L-A>L-end"
+  ],
+  "labelFrontierWithAmountResource": [
+    "L-A>L-end"
+  ],
+  "labelFrontierWithoutAmountResource": [],
+  "missedWithoutAmountResource": [
+    "L-A>L-end"
+  ],
+  "missedWithAmountResource": []
+}
+equivalence: PASS

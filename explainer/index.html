@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Smart order router explainer</title>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --ink:#e8ecf1; --dim:#9aa4b2; --line:#2a2f3a; --good:#4ade80; --warn:#fbbf24; --bad:#f87171; --accent:#60a5fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  header { padding:16px 20px; border-bottom:1px solid var(--line); }
+  h1 { font-size:18px; margin:0 0 4px; }
+  .sub { color:var(--dim); font-size:12px; }
+  .wrap { display:grid; grid-template-columns: 320px 1fr; gap:16px; padding:16px 20px; }
+  @media (max-width:900px){ .wrap{grid-template-columns:1fr;} }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  label { display:block; margin:10px 0 4px; color:var(--dim); font-size:12px; }
+  input[type=number], select { width:100%; padding:7px 9px; background:#0c0e12; color:var(--ink); border:1px solid var(--line); border-radius:7px; }
+  input[type=range]{ width:100%; }
+  .checks label { display:flex; align-items:center; gap:8px; color:var(--ink); margin:4px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; }
+  .card { background:#0c0e12; border:1px solid var(--line); border-radius:9px; padding:10px 12px; }
+  .card h3 { margin:0 0 6px; font-size:12px; color:var(--dim); text-transform:uppercase; letter-spacing:.04em; }
+  .card .big { font-size:15px; font-weight:600; }
+  .card .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:var(--dim); word-break:break-all; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--dim); font-weight:500; }
+  .pill { display:inline-block; padding:1px 7px; border-radius:99px; font-size:11px; border:1px solid var(--line); }
+  .pill.good{color:var(--good);border-color:#22543a} .pill.warn{color:var(--warn);border-color:#5a4a1a} .pill.bad{color:var(--bad);border-color:#5a2323}
+  .rej { color:var(--dim); font-size:12px; }
+  details { margin-top:10px; } summary { cursor:pointer; color:var(--accent); }
+  pre { background:#0c0e12; border:1px solid var(--line); border-radius:8px; padding:10px; overflow:auto; max-height:340px; font-size:11.5px; }
+  button { background:var(--accent); color:#04121f; border:0; border-radius:7px; padding:8px 12px; font-weight:600; cursor:pointer; }
+  .rowbtns { display:flex; gap:8px; margin-top:10px; }
+  .muted { color:var(--dim); }
+</style>
+</head>
+<body>
+<header>
+  <h1>When two payment routes share a bank, which backup gets the money there?</h1>
+  <div class="sub">One cross-border request, synthetic corridors, offline. Change a control and watch the frontier move. All amounts are exact integers; no floats touch a balance.</div>
+</header>
+<div class="wrap">
+  <div class="panel">
+    <label for="amount">Amount (USD)</label>
+    <input id="amount" type="number" value="1000" min="10" step="10" />
+    <label for="deadline">Deadline (minutes from 14:00 UTC)</label>
+    <input id="deadline" type="number" value="360" min="1" step="1" />
+    <label for="floor">Minimum on-time probability: <span id="floorV">95%</span></label>
+    <input id="floor" type="range" min="50" max="99" value="95" />
+    <label for="objective">Preference</label>
+    <select id="objective">
+      <option value="ontime">On-time first, then cost</option>
+      <option value="cost">Cost first, then on-time</option>
+    </select>
+    <label for="expiry">Treat quotes with TTL below this as stale (seconds)</label>
+    <input id="expiry" type="number" value="0" min="0" step="5" />
+    <label for="congestion">Network congestion (duration multiplier): <span id="congV">1.0x</span></label>
+    <input id="congestion" type="range" min="50" max="400" value="100" />
+    <label for="capacity">Capacity shock: <span id="capV">100%</span></label>
+    <input id="capacity" type="range" min="10" max="100" value="100" />
+    <div class="checks">
+      <label><input id="bankA" type="checkbox" checked /> Bank A available</label>
+      <label><input id="bankB" type="checkbox" checked /> Bank B available</label>
+      <label><input id="bankC" type="checkbox" checked /> Bank C (EUR corridor) available</label>
+      <label><input id="bankD" type="checkbox" /> Add a second synthetic bank D by config</label>
+    </div>
+  </div>
+  <div>
+    <div class="panel">
+      <div id="summary" class="grid"></div>
+      <div id="decisive" class="muted" style="margin-top:10px"></div>
+      <div id="flips" class="muted" style="margin-top:6px"></div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h3 style="margin:0 0 8px">Frontier</h3>
+      <div id="frontier"></div>
+      <h3 style="margin:16px 0 8px">Rejected and infeasible paths</h3>
+      <div id="rejected" class="rej"></div>
+      <details><summary>payments.v1 plan (machine evidence)</summary>
+        <div class="rowbtns"><button id="copy">Copy JSON</button><button id="download">Download</button></div>
+        <pre id="plan"></pre>
+      </details>
+    </div>
+  </div>
+</div>
+<script src="sor-bundle.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+function cfg() {
+  return {
+    amountUsd: Number($("amount").value),
+    deadlineMin: Number($("deadline").value),
+    costFirst: $("objective").value === "cost",
+    minOnTime: Number($("floor").value) / 100,
+    disabledBanks: ["bankA","bankB","bankC"].filter((b) => !$(b).checked),
+    quoteExpirySec: Number($("expiry").value),
+    congestion: Number($("congestion").value) / 100,
+    capacityShock: Number($("capacity").value) / 100,
+    addBankD: $("bankD").checked,
+  };
+}
+function card(title, r, cls) {
+  if (!r) return `<div class="card"><h3>${title}</h3><div class="big muted">none</div></div>`;
+  return `<div class="card"><h3>${title}</h3><div class="big">${r.key}</div>
+    <div class="mono">$${r.costUsd} cost &middot; p95 ${r.p95Sec}s &middot; on-time ${r.onTime}%</div>
+    <div class="mono">credit ${r.credit} &middot; spread ${r.spreadBps} bps</div>
+    <div>${r.onTime >= 95 ? '<span class="pill good">on time</span>' : '<span class="pill warn">tight</span>'}</div></div>`;
+}
+function render() {
+  const c = cfg();
+  $("floorV").textContent = (c.minOnTime*100).toFixed(0) + "%";
+  $("congV").textContent = c.congestion.toFixed(1) + "x";
+  $("capV").textContent = (c.capacityShock*100).toFixed(0) + "%";
+  const r = SOR.runExplainer(c);
+  const noRoute = r.noSafeRoute ? `<div class="card" style="grid-column:1/-1"><h3>Result</h3><div class="big bad" style="color:var(--bad)">No safe route</div><div class="mono">${r.noSafeRoute}</div></div>` : "";
+  $("summary").innerHTML = noRoute + card("Chosen", r.chosen) + card("Fastest allowed", r.fastest) + card("Cheapest that keeps the promise", r.cheapest) + card("Best contribution", r.bestContribution);
+  $("decisive").textContent = "Decisive constraint: " + r.decisive;
+  $("flips").textContent = "Smallest change that flips: " + r.flips.explanation;
+  const rows = r.frontier.map((f) => `<tr><td>${f.key}</td><td>$${f.costUsd}</td><td>${f.p95Sec}s</td><td>${f.onTime}%</td><td>${f.spreadBps} bps</td></tr>`).join("");
+  $("frontier").innerHTML = `<table><thead><tr><th>route</th><th>cost</th><th>p95</th><th>on-time</th><th>spread</th></tr></thead><tbody>${rows}</tbody></table>`;
+  $("rejected").innerHTML = r.rejected.length ? r.rejected.map((x) => `<div>${x.key} <span class="muted">cost $${x.costUsd}, on-time ${x.onTime}%</span> ${x.reasons.length? "&middot; " + x.reasons.join("; "):""}</div>`).join("") : "<div>none</div>";
+  const json = JSON.stringify(r.plan, null, 2);
+  $("plan").textContent = json;
+  $("copy").onclick = () => navigator.clipboard.writeText(json);
+  $("download").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([json], {type:"application/json"}));
+    a.download = "payments-v1-plan.json"; a.click();
+  };
+}
+["amount","deadline","objective","expiry","bankA","bankB","bankC","bankD"].forEach((id) => $(id).addEventListener("change", render));
+["floor","congestion","capacity"].forEach((id) => $(id).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>

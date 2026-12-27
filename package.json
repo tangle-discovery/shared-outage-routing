@@ -1,0 +1,23 @@
+{
+  "name": "sor-payments",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Smart order router for cross-border payments over a directed graph of locations, currencies, providers, rails, networks and time. Offline, synthetic, deterministic.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts",
+    "replay": "node src/cli.ts replay",
+    "bench": "node src/cli.ts bench",
+    "publictest": "node src/cli.ts publictest",
+    "p1": "node src/cli.ts p1",
+    "frontier": "node src/cli.ts frontier"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^24.0.0"
+  },
+  "engines": {
+    "node": ">=24.2"
+  }
+}

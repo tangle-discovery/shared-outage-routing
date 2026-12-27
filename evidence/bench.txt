@@ -1,0 +1,61 @@
+bench summary: {
+  "cases": 45,
+  "feasibleCases": 12,
+  "coverage": 0.26666666666666666,
+  "frontierMatchRate": 1,
+  "labelRegretNonZero": 0,
+  "proxyRegretNonZero": 2,
+  "proxyRegretMean": -9.5,
+  "exactMsMedian": 1.5896599999999808,
+  "exactMsP95": 2.9823619999999664,
+  "labelMsMedian": 1.7227980000000116,
+  "labelMsP95": 3.035896999999977,
+  "exactCallsMedian": 5,
+  "labelCallsMedian": 3,
+  "byCorridor": {
+    "usd-bankA->mxn-bankA": {
+      "cases": 9,
+      "feasible": 4,
+      "rejects": 5
+    },
+    "usd-bankA->mxn-bankB": {
+      "cases": 9,
+      "feasible": 4,
+      "rejects": 5
+    },
+    "usd-bankB->mxn-bankA": {
+      "cases": 9,
+      "feasible": 2,
+      "rejects": 7
+    },
+    "usd-bankB->mxn-bankB": {
+      "cases": 9,
+      "feasible": 2,
+      "rejects": 7
+    },
+    "usd-bankC->mxn-bankA": {
+      "cases": 9,
+      "feasible": 0,
+      "rejects": 9
+    }
+  },
+  "bySize": {
+    "100000": {
+      "cases": 15,
+      "feasible": 8,
+      "rejects": 7
+    },
+    "200000": {
+      "cases": 15,
+      "feasible": 4,
+      "rejects": 11
+    },
+    "400000": {
+      "cases": 15,
+      "feasible": 0,
+      "rejects": 15
+    }
+  }
+}
+add second bank by config: {"improved":2,"unchanged":10,"worse":0,"workload":45}
+label-setting matches exact on every case

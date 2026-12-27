@@ -1,0 +1,13 @@
+separate scenario enumeration:
+  A     fee=2.00 onTime=90% p95=1  (90 successful out of 100)
+  B     fee=1.00 onTime=90% p95=2  (90 successful out of 100)
+  C     fee=5.00 onTime=90% p95=3  (90 successful out of 100)
+  A->B  fee=2.10 onTime=90% p95=1  (90 successful out of 100)
+  A->C  fee=2.50 onTime=99% p95=4  (99 successful out of 100)
+  B->A  fee=1.20 onTime=90% p95=2  (90 successful out of 100)
+  B->C  fee=1.50 onTime=99% p95=5  (99 successful out of 100)
+  C->A  fee=5.20 onTime=99% p95=4  (99 successful out of 100)
+  C->B  fee=5.10 onTime=99% p95=5  (99 successful out of 100)
+
+independent frontier: A, A->C, B, B->C
+matches frozen frontier and B->C metrics: true

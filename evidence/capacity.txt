@@ -1,0 +1,16 @@
+== shared-rail-two-sizes ==
+cheapest first trade T1-small takes R1, leaving 60000 which T2-large (70000) cannot use
+rails: R1-cheap(cap=100000,fixed=1,bps=1)  R2-exp(cap=1000000,fixed=50,bps=20)
+trades: T1-small(debit=40000)  T2-large(debit=70000)
+  greedy_by_arrival    delivered=2/2 totalCost=195 T1-small->R1-cheap(5) T2-large->R2-exp(190)
+  optimal              delivered=2/2 totalCost=138 T1-small->R2-exp(130) T2-large->R1-cheap(8)
+  greedy minus optimal total cost = 57
+
+== only-rail-for-next-trade ==
+T2 can only use R1; greedy puts T1-flex on R1 and then T2 is declined
+rails: R1-only-for-T2(cap=70000,fixed=1,bps=1)  R2-general(cap=1000000,fixed=40,bps=10)
+trades: T1-flex(debit=40000)  T2-rail1-only(debit=70000,only=R1-only-for-T2)
+  greedy_by_arrival    delivered=1/2 totalCost=5 T1-flex->R1-only-for-T2(5) T2-rail1-only->DECLINED
+  optimal              delivered=2/2 totalCost=88 T1-flex->R2-general(80) T2-rail1-only->R1-only-for-T2(8)
+  greedy minus optimal total cost = -83
+
